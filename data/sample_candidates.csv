@@ -1,0 +1,10 @@
+
+candidate_id,name,skills,experience_years,education
+C001,Aarav Sharma,Python;SQL;Pandas;Machine Learning,2,BSc Computer Science
+C002,Priya Patel,Python;Django;SQL;HTML;CSS,1,BCA
+C003,Rehan Khan,Python;Machine Learning;TensorFlow;Pandas,3,MSc Computer Science
+C004,Neha Verma,Java;Spring Boot;SQL;Git,2,BTech Computer Science
+C005,Kabir Shaikh,Python;Flask;REST API;Git;SQL,1,BSc Information Technology
+C006,Sana Khan,Python;Data Analysis;Pandas;Excel;SQL,0,BSc Computer Science
+C007,Rohan Mehta,C++;DSA;Python;Git;Linux,2,BSc Computer Science
+C008,Ananya Das,Python;NLP;Machine Learning;Scikit-learn,2,MCA
