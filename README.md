@@ -25,18 +25,13 @@ The application combines rule-based skill matching with Google's Gemini API to s
 - Pandas
 
 ## Project Structure
-
-```text
-TalentMatchAI/
-|
-|-- .streamlit/
-|   |-- secrets.toml (local configuration; not committed)
+```
+TalentMatch-AI/
 |
 |-- data/
 |   |-- sample_candidates.csv
 |
 |-- app.py
-|-- app_backup.py
 |-- job_analyzer.py
 |-- matching_engine.py
 |-- test_job_analyzer.py
@@ -45,8 +40,10 @@ TalentMatchAI/
 |-- README.md
 |-- .gitignore
 ```
-
-Note: The .venv/ virtual environment and .streamlit/secrets.toml configuration file are local files and are excluded from Git using .gitignore.
+Note: The .venv/ virtual environment and
+.streamlit/secrets.toml configuration file
+are created locally and excluded from Git
+using .gitignore.
 
 
 ## Installation and Setup
@@ -54,8 +51,8 @@ Note: The .venv/ virtual environment and .streamlit/secrets.toml configuration f
 ### 1. Clone the repository
 
 ```bash
-git clone <your-github-repository-url>
-cd TalentMatchAI
+git clone https://github.com/bismiansari284/TalentMatch-AI.git
+cd TalentMatch-AI
 ```
 
 ### 2. Create a virtual environment
@@ -66,7 +63,7 @@ python -m venv .venv
 
 ### 3. Activate the virtual environment
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -75,28 +72,32 @@ Windows PowerShell:
 ### 4. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### 5. Configure the Gemini API key
 
-Create the file:
+Create a `.streamlit` folder in the project directory.
 
-`.streamlit/secrets.toml`
+Inside it, create a file named `secrets.toml`.
 
-Add your API key:
+Add your Gemini API key:
 
 ```toml
 GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
 ```
 
-Do not commit your actual API key to GitHub.
+Replace the placeholder with your own API key.
+
+**Important:** Never commit or share your actual API key.
 
 ### 6. Run the application
 
 ```bash
 python -m streamlit run app.py
 ```
+
+The application will open in your default web browser.
 
 ## How It Works
 
@@ -109,13 +110,30 @@ python -m streamlit run app.py
 
 ## Matching Methodology
 
-The current matching engine uses exact skill-name matching.
+TalentMatch AI currently uses a rule-based approach to compare candidate skills with the required skills extracted from a job description.
 
-**Skill Match Formula:**
+### Skill Match Formula
 
-Skill Match (%) = (Number of matched required skills / Total required skills) × 100
+```text
+Skill Match (%) =
+(Number of matched required skills / Total required skills) * 100
+```
 
-Preferred skills are displayed separately and do not contribute to the current percentage.
+### Example
+
+If a job requires four skills and a candidate profile lists three of them:
+
+```text
+Skill Match = (3 / 4) * 100 = 75%
+```
+
+### Important Notes
+
+- Only required skills contribute to the match percentage.
+- Preferred skills are displayed separately.
+- Matching currently uses exact skill-name comparison.
+- The percentage represents skill overlap only; it does not indicate overall candidate suitability or guarantee job performance.
+- Candidate skills and experience are not independently verified.
 
 ## Current Limitations
 
@@ -148,4 +166,19 @@ It aims to:
 
 ## Project Status
 
-Working prototype developed using Python, Streamlit, and Google Gemini API.
+TalentMatch AI is a working prototype developed using Python, Streamlit, Google Gemini API, and Pandas.
+
+### Implemented Features
+
+- Job description analysis using Google Gemini.
+- Extraction of job titles, required skills, preferred skills, experience requirements, and responsibilities.
+- Rule-based candidate skill matching and ranking.
+- Candidate profile selection and display.
+- AI-generated candidate insights and screening questions.
+- Basic error handling for empty inputs and API failures.
+
+### Current Scope
+
+The prototype uses eight fictional candidate profiles stored in a CSV file. It demonstrates the core workflow of AI-assisted recruitment analysis and recruiter-support insights.
+
+The application is not a production recruitment system and does not make automated hiring or rejection decisions.
